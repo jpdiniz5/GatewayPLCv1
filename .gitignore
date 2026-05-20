@@ -1,0 +1,51 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+.env
+*.egg-info/
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# Reports
+backend/reports/*.pdf
+
+# Database
+*.db
+*.sqlite
+
+# Node / Frontend
+node_modules/
+frontend/dist/
+frontend/.env
+frontend/build/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Claude Code
+.claude/
+
+# Docker
+.docker/
+
+# Static (built frontend)
+backend/static/
+
+# Test
+.pytest_cache/
+htmlcov/
+.coverage

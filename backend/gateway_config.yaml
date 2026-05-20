@@ -1,0 +1,149 @@
+# PLC Gateway - Device & Tag Configuration
+# Protocolos suportados: snap7, modbus, mqtt
+# Tipos de dados Siemens: BOOL, BYTE, WORD, DWORD, INT, DINT, REAL, STRING
+
+devices:
+  - id: clp_1
+    name: "CLP 1 - Siemens S7-1500"
+    protocol: snap7
+    ip: 192.168.1.1
+    port: 102
+    rack: 0
+    slot: 1
+    enabled: true
+    description: "PLC principal - Linha de producao"
+    tags:
+      - tag_name: pressao_caldeira_1
+        description: "Pressao Caldeira 1"
+        db_number: 1
+        byte_offset: 0
+        bit_offset: 0
+        data_type: REAL
+        unit: "bar"
+        scan_rate_ms: 500
+        read_only: true
+        alarm_high: 8.5
+        alarm_low: 0.5
+        alarm_severity: WARNING
+
+      - tag_name: nivel_tanque_1
+        description: "Nivel Tanque 1"
+        db_number: 1
+        byte_offset: 4
+        bit_offset: 0
+        data_type: REAL
+        unit: "%"
+        scan_rate_ms: 500
+        read_only: true
+        alarm_high: 95.0
+        alarm_low: 5.0
+        alarm_severity: WARNING
+
+      - tag_name: temperatura_1
+        description: "Temperatura Sensor 1"
+        db_number: 1
+        byte_offset: 8
+        bit_offset: 0
+        data_type: REAL
+        unit: "°C"
+        scan_rate_ms: 500
+        read_only: true
+        alarm_high: 85.0
+        alarm_low: 10.0
+        alarm_severity: CRITICAL
+
+      - tag_name: flow_rate_1
+        description: "Vazao 1"
+        db_number: 1
+        byte_offset: 12
+        bit_offset: 0
+        data_type: REAL
+        unit: "m3/h"
+        scan_rate_ms: 500
+        read_only: true
+        alarm_high: 100.0
+        alarm_low: 0.0
+
+      - tag_name: pressao_2
+        description: "Pressao 2"
+        db_number: 1
+        byte_offset: 16
+        bit_offset: 0
+        data_type: REAL
+        unit: "bar"
+        scan_rate_ms: 500
+        read_only: true
+        alarm_high: 9.0
+        alarm_low: 0.5
+        alarm_severity: CRITICAL
+
+      - tag_name: motor_status
+        description: "Status Motor Principal"
+        db_number: 1
+        byte_offset: 20
+        bit_offset: 0
+        data_type: BOOL
+        unit: ""
+        scan_rate_ms: 250
+        read_only: false
+
+      - tag_name: salvar_banco
+        description: "Trigger: salvar snapshot no banco"
+        db_number: 1
+        byte_offset: 21
+        bit_offset: 0
+        data_type: BOOL
+        unit: ""
+        scan_rate_ms: 100
+        read_only: false
+
+    snapshot_trigger_tag: clp_1.salvar_banco
+    snapshot_done_tag: clp_1.motor_status
+
+  - id: sensor_network
+    name: "Sensor Network - Modbus TCP"
+    protocol: modbus
+    ip: 192.168.1.2
+    port: 502
+    enabled: true
+    description: "Rede de sensores Modbus - Caldeira 2"
+    tags:
+      - tag_name: pressao_caldeira_2
+        description: "Pressao Caldeira 2"
+        tag_address: "40001"
+        data_type: REAL
+        unit: "bar"
+        scan_rate_ms: 1000
+        read_only: true
+        alarm_high: 8.0
+        alarm_low: 0.5
+        alarm_severity: WARNING
+
+      - tag_name: nivel_tanque_2
+        description: "Nivel Tanque 2"
+        tag_address: "40003"
+        data_type: REAL
+        unit: "%"
+        scan_rate_ms: 1000
+        read_only: true
+        alarm_high: 90.0
+        alarm_low: 10.0
+
+      - tag_name: temperatura_2
+        description: "Temperatura Sensor 2"
+        tag_address: "40005"
+        data_type: REAL
+        unit: "°C"
+        scan_rate_ms: 1000
+        read_only: true
+        alarm_high: 80.0
+        alarm_low: 10.0
+        alarm_severity: WARNING
+
+      - tag_name: flow_rate_2
+        description: "Vazao 2"
+        tag_address: "40007"
+        data_type: REAL
+        unit: "m3/h"
+        scan_rate_ms: 1000
+        read_only: true
